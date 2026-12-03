@@ -1,0 +1,59 @@
+/* RoadMind Ethiopia — Custom Styles & Utility Refinements */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Bounding box pulse animation for AI Vision overlay */
+@keyframes bboxEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.bbox-animate {
+  animation: bboxEnter 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+/* Slide-over drawer transition */
+.drawer-panel {
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Leaflet map container fallback styling */
+#leaflet-map {
+  min-height: 480px;
+  z-index: 1;
+}

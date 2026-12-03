@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Municipal Admin Dashboard — RoadMind Ethiopia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary-navy': '#111C35',
+            'primary-blue': '#2563EB',
+            'primary': '#111C35',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#D9E2FF',
+            'on-primary-container': '#101B34',
+            'accent': '#2563EB',
+            'on-accent': '#FFFFFF',
+            'accent-container': '#DBE1FF',
+            'on-accent-container': '#002A78',
+            'background': '#F8FAFC',
+            'on-background': '#111C35',
+            'surface': '#FFFFFF',
+            'on-surface': '#111C35',
+            'surface-container-low': '#F8FAFC',
+            'surface-container': '#EFF1F3',
+            'surface-container-high': '#E0E3E5',
+            'on-surface-variant': '#444749',
+            'outline': '#747779',
+            'outline-variant': '#E0E3E5',
+            'low': '#16A34A',
+            'on-low': '#272727',
+            'low-container': '#C5FFC8',
+            'on-low-container': '#003914',
+            'medium': '#EA580C',
+            'on-medium': '#212121',
+            'medium-container': '#FFEDE7',
+            'on-medium-container': '#5A1C00',
+            'high': '#DC2626',
+            'on-high': '#FFFFFF',
+            'high-container': '#FFEDEA',
+            'on-high-container': '#690005',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '20px',
+            'gutter-xl': '24px',
+            'section': '32px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Poppins"', '"Noto Sans Ethiopic"', 'sans-serif'],
+            'headline': ['"Poppins"', '"Noto Sans Ethiopic"', 'sans-serif'],
+            'title': ['"Inter"', '"Noto Sans Ethiopic"', 'sans-serif'],
+            'body': ['"Inter"', '"Noto Sans Ethiopic"', 'sans-serif'],
+            'label': ['"Inter"', '"Noto Sans Ethiopic"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-md': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '26px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '200ms',
+            'surface-exit': '150ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen antialiased">
+  <div class="flex min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary text-on-primary flex flex-col justify-between min-h-screen transform -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="overflow-y-auto">
+        <div class="px-gutter-xl py-gutter-lg border-b border-on-primary/10 flex items-center justify-between">
+          <a href="#dashboard" data-nav="dashboard" class="flex items-center gap-gutter-md">
+            <div class="w-9 h-9 rounded bg-accent flex items-center justify-center text-on-accent shrink-0">
+              <i data-lucide="radar" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="font-headline text-title-md text-on-primary block leading-tight">RoadMind</span>
+              <span id="sidebar-city-tag" class="font-label text-label-sm text-primary-container">ETHIOPIA • JIMMA</span>
+            </div>
+          </a>
+          <button type="button" id="close-sidebar" class="lg:hidden text-on-primary/70 hover:text-on-primary" aria-label="Close navigation">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <nav class="p-gutter-md flex flex-col gap-gutter-xs" aria-label="Primary Navigation">
+          <a href="#dashboard" data-nav="dashboard" class="nav-link flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-accent text-on-accent font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+            <span data-i18n="nav.dashboard">Dashboard</span>
+          </a>
+          <a href="#ai-detection" data-nav="ai-detection" class="nav-link flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="scan-line" class="w-4 h-4 shrink-0"></i>
+            <span data-i18n="nav.ai-detection">AI Detection</span>
+          </a>
+          <a href="#reports" data-nav="reports" class="nav-link flex items-center justify-between px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <i data-lucide="file-warning" class="w-4 h-4 shrink-0"></i>
+              <span data-i18n="nav.reports">Damage Reports</span>
+            </span>
+            <span id="sidebar-reports-badge" class="px-gutter-sm py-0.5 rounded-full bg-on-primary/15 text-on-primary font-mono text-label-sm tabular-nums">--</span>
+          </a>
+          <a href="#map" data-nav="map" class="nav-link flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="map" class="w-4 h-4 shrink-0"></i>
+            <span data-i18n="nav.map">Road Damage Map</span>
+          </a>
+          <a href="#severity" data-nav="severity" class="nav-link flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="gauge" class="w-4 h-4 shrink-0"></i>
+            <span data-i18n="nav.severity">Severity Analysis</span>
+          </a>
+          <a href="#priority" data-nav="priority" class="nav-link flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="list-ordered" class="w-4 h-4 shrink-0"></i>
+            <span data-i18n="nav.priority">Maintenance Priority</span>
+          </a>
+          <a href="#inspectors" data-nav="inspectors" class="nav-link flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="hard-hat" class="w-4 h-4 shrink-0"></i>
+            <span data-i18n="nav.inspectors">Inspectors</span>
+          </a>
+          <a href="#analytics" data-nav="analytics" class="nav-link flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+            <span data-i18n="nav.analytics">Analytics &amp; Reports</span>
+          </a>
+          <button type="button" id="open-settings-btn" class="w-full flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-primary/80 hover:bg-on-primary/10 hover:text-on-primary font-label text-label-lg transition-colors duration-state-change text-left">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+            <span data-i18n="nav.settings">Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-on-primary/10 flex flex-col gap-gutter-sm">
+        <a href="#citizen" data-nav="citizen" class="nav-link flex items-center justify-between px-gutter-md py-gutter-sm rounded bg-on-primary/10 hover:bg-on-primary/15 text-on-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="flex items-center gap-gutter-sm">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+            <span data-i18n="nav.citizen">Citizen Mobile UI</span>
+          </span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+        <div class="px-gutter-sm py-gutter-xs flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-full bg-accent flex items-center justify-center font-label text-label-md text-on-accent shrink-0">AT</div>
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-primary truncate">Eng. Abebe Tadesse</p>
+            <p class="font-body text-label-sm text-primary-container truncate" data-i18n="authorityName">Jimma Road Authority</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="bg-surface border-b border-outline-variant px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" id="open-sidebar" class="lg:hidden p-gutter-sm rounded border border-outline-variant text-on-surface" aria-label="Open navigation">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <h1 id="header-title" class="font-headline text-headline-md text-on-surface">Municipal Infrastructure Command</h1>
+              <span id="header-badge" data-i18n="liveBadge" class="px-gutter-sm py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">Live SQLite Telemetry</span>
+            </div>
+            <p id="header-subtitle" class="font-body text-body-sm text-on-surface-variant">Jimma City Pilot Network • Live AI &amp; Citizen Telemetry</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md flex-wrap">
+          <!-- Language Switcher: English / Amharic / Afaan Oromoo -->
+          <div role="group" aria-label="Language switcher" class="inline-flex items-center rounded-full bg-surface-container p-0.5 border border-outline-variant">
+            <button type="button" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-full font-label text-label-sm transition-colors">EN</button>
+            <button type="button" data-lang-btn="am" class="lang-btn px-2.5 py-1 rounded-full font-label text-label-sm transition-colors">አማ</button>
+            <button type="button" data-lang-btn="om" class="lang-btn px-2.5 py-1 rounded-full font-label text-label-sm transition-colors">OM</button>
+          </div>
+          <button type="button" id="city-pill-btn" class="hidden sm:flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label text-label-md transition-colors duration-state-change">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-accent"></i>
+            <span id="header-city-label">City: Jimma (Pilot)</span>
+          </button>
+          <a href="#ai-detection" data-nav="ai-detection" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-accent text-on-accent hover:bg-primary font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="scan-line" class="w-4 h-4"></i>
+            <span data-i18n="analyzeCta">Analyze Road Image</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Workspace Body -->
+      <main class="p-gutter-xl max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- Interactive Toast / Notification Banner -->
+        <div id="state-toast" class="hidden rounded-md border border-outline-variant bg-surface p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <i data-lucide="info" class="w-4 h-4 text-accent shrink-0"></i>
+            <span id="state-toast-msg" class="font-body text-body-sm text-on-surface"></span>
+          </div>
+          <button type="button" onclick="document.getElementById('state-toast').classList.add('hidden')" class="text-on-surface-variant hover:text-on-surface" aria-label="Dismiss notification">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Dynamic View Container -->
+        <div id="app-view" class="flex flex-col gap-gutter-xl">
+          <div class="bg-surface rounded-md border border-outline-variant p-gutter-xl text-center text-on-surface-variant">
+            Loading Jimma municipal telemetry...
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Report Detail Slide-Over Drawer -->
+  <div id="report-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-primary/40 backdrop-blur-[1px] flex justify-end">
+    <div id="report-drawer" class="w-full max-w-xl bg-surface h-full shadow-2xl border-l border-outline-variant flex flex-col overflow-hidden">
+      <div class="px-gutter-xl py-gutter-lg border-b border-outline-variant flex items-center justify-between">
+        <div>
+          <span id="drawer-report-id" class="font-mono text-mono-sm text-accent">RM-JM-4092</span>
+          <h2 id="drawer-report-title" class="font-headline text-title-lg text-on-surface">Report Details</h2>
+        </div>
+        <button type="button" id="close-drawer-btn" class="p-gutter-xs rounded hover:bg-surface-container text-on-surface-variant" aria-label="Close detail drawer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="drawer-body" class="flex-1 overflow-y-auto p-gutter-xl flex flex-col gap-gutter-lg"></div>
+    </div>
+  </div>
+
+  <!-- Dispatch Work Order Modal -->
+  <div id="dispatch-modal" class="fixed inset-0 z-50 hidden bg-primary/45 backdrop-blur-[1px] flex items-center justify-center p-gutter-lg">
+    <div class="bg-surface rounded-md border border-outline-variant w-full max-w-lg shadow-xl overflow-hidden">
+      <div class="px-gutter-xl py-gutter-lg border-b border-outline-variant flex items-center justify-between">
+        <div>
+          <h2 class="font-headline text-title-lg text-on-surface" data-i18n="dispatch.title">Dispatch Maintenance Crew</h2>
+          <p id="dispatch-subtitle" class="font-body text-body-sm text-on-surface-variant"></p>
+        </div>
+        <button type="button" id="close-dispatch-btn" class="p-gutter-xs rounded hover:bg-surface-container text-on-surface-variant">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="dispatch-form" class="p-gutter-xl flex flex-col gap-gutter-md">
+        <input type="hidden" id="dispatch-report-id">
+        <div>
+          <label for="dispatch-crew" class="block font-label text-label-md text-on-surface mb-1" data-i18n="dispatch.crewUnit">Maintenance Crew Unit</label>
+          <select id="dispatch-crew" class="w-full rounded border-outline-variant text-body-sm focus:border-accent focus:ring-accent">
+            <option value="Alpha Asphalt Unit A">Alpha Asphalt Unit A (Cold/Hot Mix)</option>
+            <option value="Merkato Rapid Response">Merkato Rapid Response (Urban Patching)</option>
+            <option value="Freight Corridor Crew B">Freight Corridor Crew B (Heavy Axle)</option>
+            <option value="Bridge & Drainage Unit">Bridge &amp; Drainage Unit (Culvert/Civil)</option>
+            <option value="Preventive Seal Crew C">Preventive Seal Crew C (Bitumen Sealing)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div>
+            <label for="dispatch-inspector" class="block font-label text-label-md text-on-surface mb-1" data-i18n="dispatch.leadInspector">Lead Inspector</label>
+            <select id="dispatch-inspector" class="w-full rounded border-outline-variant text-body-sm focus:border-accent focus:ring-accent"></select>
+          </div>
+          <div>
+            <label for="dispatch-priority" class="block font-label text-label-md text-on-surface mb-1" data-i18n="dispatch.priorityLevel">Priority Level</label>
+            <select id="dispatch-priority" class="w-full rounded border-outline-variant text-body-sm focus:border-accent focus:ring-accent">
+              <option value="Urgent">Urgent (24h SLA)</option>
+              <option value="High">High (72h SLA)</option>
+              <option value="Medium">Medium (7-day Schedule)</option>
+              <option value="Low">Low (Preventive)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div>
+            <label for="dispatch-date" class="block font-label text-label-md text-on-surface mb-1" data-i18n="dispatch.scheduledDate">Scheduled Date</label>
+            <input type="date" id="dispatch-date" required class="w-full rounded border-outline-variant text-body-sm focus:border-accent focus:ring-accent">
+          </div>
+          <div>
+            <label for="dispatch-budget" class="block font-label text-label-md text-on-surface mb-1" data-i18n="dispatch.allocatedBudget">Allocated Budget (ETB)</label>
+            <input type="number" id="dispatch-budget" min="1000" step="500" required class="w-full rounded border-outline-variant text-body-sm font-mono focus:border-accent focus:ring-accent">
+          </div>
+        </div>
+        <div>
+          <label for="dispatch-notes" class="block font-label text-label-md text-on-surface mb-1" data-i18n="dispatch.instructions">Crew Instructions</label>
+          <textarea id="dispatch-notes" rows="2" data-i18n-placeholder="dispatch.instructionsPlaceholder" placeholder="Specify traffic control, bitumen mix, or drainage clearing..." class="w-full rounded border-outline-variant text-body-sm focus:border-accent focus:ring-accent"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <button type="button" id="cancel-dispatch-btn" data-i18n="common.cancel" class="px-gutter-lg py-gutter-sm rounded border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container-low">Cancel</button>
+          <button type="submit" data-i18n="common.confirmDispatch" class="px-gutter-lg py-gutter-sm rounded bg-accent text-on-accent hover:bg-primary font-label text-label-md">Confirm Dispatch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-primary/45 backdrop-blur-[1px] flex items-center justify-center p-gutter-lg">
+    <div class="bg-surface rounded-md border border-outline-variant w-full max-w-lg shadow-xl overflow-hidden">
+      <div class="px-gutter-xl py-gutter-lg border-b border-outline-variant flex items-center justify-between">
+        <div>
+          <h2 class="font-headline text-title-lg text-on-surface" data-i18n="common.settingsTitle">Municipal Node &amp; AI Settings</h2>
+          <p class="font-body text-body-sm text-on-surface-variant" data-i18n="common.settingsSub">Configure active Ethiopian municipality and severity scoring</p>
+        </div>
+        <button type="button" id="close-settings-btn" class="p-gutter-xs rounded hover:bg-surface-container text-on-surface-variant">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="settings-form" class="p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div>
+            <label for="setting-city" class="block font-label text-label-md text-on-surface mb-1">Active Municipal Pilot Node</label>
+            <select id="setting-city" class="w-full rounded border-outline-variant text-body-sm focus:border-accent focus:ring-accent">
+              <option value="Jimma (Pilot)">Jimma (Active Pilot)</option>
+              <option value="Addis Ababa (Preview)">Addis Ababa (Expansion Preview)</option>
+              <option value="Adama (Preview)">Adama (Expansion Preview)</option>
+              <option value="Hawassa (Preview)">Hawassa (Expansion Preview)</option>
+              <option value="Bahir Dar (Preview)">Bahir Dar (Expansion Preview)</option>
+            </select>
+          </div>
+          <div>
+            <label for="setting-language" class="block font-label text-label-md text-on-surface mb-1" data-i18n="common.languageLabel">Interface Language</label>
+            <select id="setting-language" class="w-full rounded border-outline-variant text-body-sm focus:border-accent focus:ring-accent">
+              <option value="en">English</option>
+              <option value="am">አማርኛ (Amharic)</option>
+              <option value="om">Afaan Oromoo (Oromic)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div>
+            <label for="setting-high-thresh" class="block font-label text-label-md text-on-surface mb-1" data-i18n="severityPage.highCutoff">High Severity Threshold</label>
+            <input type="number" id="setting-high-thresh" min="65" max="95" class="w-full rounded border-outline-variant text-body-sm font-mono">
+          </div>
+          <div>
+            <label for="setting-med-thresh" class="block font-label text-label-md text-on-surface mb-1" data-i18n="severityPage.medCutoff">Medium Severity Threshold</label>
+            <input type="number" id="setting-med-thresh" min="30" max="64" class="w-full rounded border-outline-variant text-body-sm font-mono">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div>
+            <label for="setting-auto-verify" class="block font-label text-label-md text-on-surface mb-1">AI Auto-Verify Confidence (%)</label>
+            <input type="number" id="setting-auto-verify" min="75" max="99" class="w-full rounded border-outline-variant text-body-sm font-mono">
+          </div>
+          <div>
+            <label for="setting-drainage" class="block font-label text-label-md text-on-surface mb-1" data-i18n="severityPage.drainageMult">Drainage Risk Multiplier</label>
+            <input type="number" id="setting-drainage" min="1.0" max="1.6" step="0.05" class="w-full rounded border-outline-variant text-body-sm font-mono">
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <button type="button" id="cancel-settings-btn" data-i18n="common.cancel" class="px-gutter-lg py-gutter-sm rounded border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container-low">Cancel</button>
+          <button type="submit" data-i18n="common.saveSettings" class="px-gutter-lg py-gutter-sm rounded bg-accent text-on-accent hover:bg-primary font-label text-label-md">Save &amp; Recalculate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/views.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

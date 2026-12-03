@@ -1,0 +1,26 @@
+{
+  "name": "roadmind-ethiopia",
+  "version": "1.0.0",
+  "description": "RoadMind Ethiopia — AI-Powered Municipal Road Damage Intelligence & Maintenance Platform (Jimma City Pilot)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "keywords": [
+    "roadmind",
+    "ethiopia",
+    "jimma",
+    "road-damage",
+    "ai-detection",
+    "municipal-infrastructure"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}
